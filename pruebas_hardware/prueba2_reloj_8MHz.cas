@@ -1,0 +1,25 @@
+# PRUEBA 2 - reloj y retardos a 8mhz
+fosc = 8mhz
+trisc = 0
+latc = 0
+# Fase 1 (cronometro): RC6 encendido 10 s, luego RC7 encendido 2.5 s
+latc.6 = 1
+delay(10, s)
+latc.6 = 0
+latc.7 = 1
+delay(2500, ms)
+latc.7 = 0
+# Fase 2 (osciloscopio): RC1 = onda cuadrada con retardos de 1000 ciclos; RC2 cambia cada 500 vueltas
+u16 n = 0
+while True:
+    latc.1 = 1
+    delay(1000, ciclos)
+    latc.1 = 0
+    delay(1000, ciclos)
+    n = n + 1
+    if n == 500:
+        n = 0
+        if latc.2 == 1:
+            latc.2 = 0
+        else:
+            latc.2 = 1

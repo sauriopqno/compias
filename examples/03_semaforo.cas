@@ -1,0 +1,11 @@
+# Semaforo con tres LEDs: RB0 rojo (5 s), RB2 verde (4 s), RB1 amarillo (1 s).
+fosc = 8mhz
+trisb = 0
+
+while True:
+    latb = 0b001     # rojo
+    delay(5, s)
+    latb = 0b100     # verde
+    delay(4, s)
+    latb = 0b010     # amarillo
+    delay(1, s)

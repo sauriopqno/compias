@@ -1,0 +1,22 @@
+# Calculos con enteros de 32 bits: 12! y el numero 40 de Fibonacci.
+# El byte bajo de cada resultado se muestra en PORTB (12!) y PORTD (Fibonacci).
+fosc = 8mhz
+trisb = 0
+trisd = 0
+
+u32 fact = 1
+for i in range(1, 13):
+    fact = fact * i              # 12! = 479001600 cabe en 32 bits
+
+u32 a = 0
+u32 b = 1
+for i in range(40):
+    u32 t = a + b
+    a = b
+    b = t                        # al terminar, a = F(40) = 102334155
+
+latb = fact & 255                # 479001600 = 0x1C8CFC00 -> 0x00
+latd = a & 255                   # 102334155 = 0x06197ECB -> 0xCB
+
+while True:
+    delay(1, s)                  # el programa termina aqui, los LEDs muestran los resultados

@@ -1,0 +1,12 @@
+# El LED de RB0 se enciende mientras el pulsador de RA0 esta presionado.
+# Conexion: pulsador entre +5 V y RA0 (pin 2), con 10 k a GND (pull-down).
+# CompiAs pone ADCON1 en modo digital solo porque el programa lee RA0.
+fosc = 8mhz
+trisb = 0            # RB0..RB7 salidas
+trisa = 255          # RA0..RA7 entradas
+
+while True:
+    if porta.0 == 1:
+        latb.0 = 1
+    else:
+        latb.0 = 0

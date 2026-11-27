@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "compias"
+version = "0.1.0"
+description = "Python simplificado que se traduce a ensamblador de PIC18 (PIC18F4550)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Imanol Elizondo" }]
+dependencies = ["lark>=1.1"]
+keywords = ["pic18", "pic18f4550", "microcontroller", "compiler", "assembly", "education"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Compilers",
+    "Topic :: Education",
+]
+
+[project.urls]
+Homepage = "https://github.com/sauriopqno/compias"
+Repository = "https://github.com/sauriopqno/compias"
+Issues = "https://github.com/sauriopqno/compias/issues"
+Documentation = "https://github.com/sauriopqno/compias/tree/main/docs"
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+compias = "compias.compiler:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = ["xc8: necesita MPLAB XC8 y el DFP PIC18Fxxxx instalados (se omite si no estan)"]

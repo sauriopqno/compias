@@ -1,0 +1,19 @@
+# PRUEBA 3 - entradas/salidas. Luz que recorre PORTB; RA0 cambia el sentido; RA1 se refleja en RC0.
+fosc = 8mhz
+trisb = 0
+trisc = 0
+trisa = 0xFF
+latb = 0
+latc = 0
+u8 i = 0
+while True:
+    latb = 1 << i
+    if porta.1 == 1:
+        latc.0 = 1
+    else:
+        latc.0 = 0
+    if porta.0 == 1:
+        i = (i + 1) & 7
+    else:
+        i = (i - 1) & 7
+    delay(120, ms)

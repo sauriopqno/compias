@@ -1,0 +1,9 @@
+# Contador binario en los 8 LEDs de PORTB: sube una unidad cada 100 ms y vuelve a 0 despues de 255.
+fosc = 8mhz
+trisb = 0
+u8 n = 0
+
+while True:
+    latb = n
+    n = n + 1          # u8: despues de 255 da 0 (los enteros se desbordan como en el hardware)
+    delay(100, ms)

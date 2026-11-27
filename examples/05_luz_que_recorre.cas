@@ -1,0 +1,11 @@
+# Un LED recorre PORTB de RB0 a RB7 y regresa (efecto "auto fantastico").
+fosc = 8mhz
+trisb = 0
+
+while True:
+    for i in range(8):
+        latb = 1 << i
+        delay(100, ms)
+    for k in range(8):
+        latb = 128 >> k
+        delay(100, ms)

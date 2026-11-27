@@ -1,0 +1,10 @@
+# Parpadeo de un LED en RB0: 1 s encendido, 1 s apagado.
+# Conexion: RB0 (pin 33) -> resistencia -> LED -> GND.
+fosc = 8mhz          # oscilador interno a 8 MHz, no hace falta cristal
+trisb = 0            # RB0..RB7 como salidas
+
+while True:
+    latb.0 = 1
+    delay(500, ms)
+    latb.0 = 0
+    delay(500, ms)

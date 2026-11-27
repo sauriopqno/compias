@@ -1,0 +1,10 @@
+# Parpadeo a 48 MHz: cristal de 20 MHz con la PLL del PIC18F4550.
+# CompiAs configura PLLDIV, CPUDIV y el fuse FOSC; delay() ya calcula los ciclos para 48 MHz.
+fosc = 48mhz
+trisb = 0
+
+while True:
+    latb.0 = 1
+    delay(100, ms)
+    latb.0 = 0
+    delay(100, ms)

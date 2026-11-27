@@ -1,0 +1,28 @@
+# Entornos y cache de Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# Archivos de herramientas de Microchip generados al ensamblar
+*.elf
+*.cmf
+*.sdb
+*.sym
+*.rlf
+*.lst
+*.hxl
+*.map
+startup.*
+
+# El datasheet de Microchip tiene copyright: no se distribuye (descargalo de microchip.com)
+*.pdf
+
+# Material personal que no se publica
+archivo_local/
+.kiro/
+.vscode/
