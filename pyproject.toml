@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "compias"
-version = "0.1.0"
+dynamic = ["version"]          # la version vive solo en src/compias/__init__.py (__version__)
 description = "Python simplificado que se traduce a ensamblador de PIC18 (PIC18F4550)."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -30,6 +30,9 @@ test = ["pytest"]
 
 [project.scripts]
 compias = "compias.compiler:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "compias.__version__" }
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -55,6 +55,21 @@ Ideas básicas del compilador (están explicadas en los comentarios de `compiler
 - Si cambias cómo se genera el ensamblador de los programas de `pruebas_hardware/`, vuelve a generarlos con
   `python pruebas_hardware/generar.py` y no los publiques como "probados en hardware" hasta repetir la prueba en el chip.
 
+## Publicar una versión (para quien mantiene el proyecto)
+
+Las versiones se publican en [PyPI](https://pypi.org/project/compias/) automáticamente al crear un *release* en GitHub
+(workflow `.github/workflows/publicar.yml`, sin tokens). Cada número de versión se puede publicar **una sola vez**.
+
+1. Cambia `__version__` en `src/compias/__init__.py` (es el único lugar donde está la versión) y haz commit en `main`.
+2. Espera a que pasen las pruebas de GitHub Actions.
+3. En GitHub: *Releases → Draft a new release*. Crea la etiqueta `v` + la versión (por ejemplo `v0.1.2`) y pulsa
+   *Publish release*.
+4. El workflow comprueba que la etiqueta coincide con `__version__`, corre las pruebas, construye el paquete y lo sube.
+   Si algo falla, no se publica nada. Una casilla de *pre-release* marcada también evita la publicación.
+
+Configuración única en PyPI (ya hecha si el proyecto lo tiene): *Manage → Publishing → Add a new publisher*, con
+propietario `sauriopqno`, repositorio `compias`, workflow `publicar.yml` y entorno `pypi`.
+
 ## Estilo
 
 Los mensajes al usuario y la documentación están en español. El código usa nombres en español para lo propio del

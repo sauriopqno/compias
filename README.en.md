@@ -36,19 +36,21 @@ how a high-level language maps to assembly. It is **not** an alternative to C fo
 - **PIC18F4550 only** (40-pin package).
 - The tests in [`pruebas_hardware/`](pruebas_hardware/LEEME.md) (arithmetic and control-flow self-check, I/O, clock and
   delays) were run on a **real PIC18F4550** with correct results.
-- Version `0.1.0`: the language may change between versions. The documentation and the compiler messages are in Spanish.
+- Version `0.x`: the language may change between versions. The documentation and the compiler messages are in Spanish.
 
 ## Install
 
-Python 3.10 or later (tested with 3.14).
+Python 3.10 or later (the tests run on 3.10 to 3.14). Install from [PyPI](https://pypi.org/project/compias/), preferably
+inside a virtual environment:
 
 ```sh
-git clone https://github.com/sauriopqno/compias.git
-cd compias
 python -m venv .venv
 . .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install .
+pip install compias
+compias --version
 ```
+
+To work on the code, clone the repository and install it in editable mode: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## First program
 

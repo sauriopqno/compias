@@ -1,6 +1,6 @@
 # Limitaciones
 
-CompiAs está en una versión temprana (`0.1.0`). Esta es la lista de lo que **no** hace hoy, para que sepas si te sirve
+CompiAs está en una versión temprana (`0.x`). Esta es la lista de lo que **no** hace hoy, para que sepas si te sirve
 antes de empezar.
 
 ## Dispositivo

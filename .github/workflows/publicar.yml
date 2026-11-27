@@ -1,0 +1,73 @@
+# Publica una version nueva en PyPI cuando se crea un "release" en GitHub.
+#
+# No usa ningun token: PyPI confia en este workflow ("Trusted Publishing"). Configuracion unica en PyPI:
+#   pypi.org -> proyecto compias -> Settings -> Publishing -> Add a new publisher (GitHub):
+#     Owner: sauriopqno   Repository: compias   Workflow: publicar.yml   Environment: pypi
+# Como publicar: ver "Publicar una version" en CONTRIBUTING.md.
+name: publicar
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    # los pre-releases (casilla "pre-release" en GitHub) no se publican en PyPI
+    if: ${{ !github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: La etiqueta del release debe ser igual a la version del paquete
+        env:
+          ETIQUETA: ${{ github.event.release.tag_name }}
+        run: |
+          VERSION=$(python -c "import pathlib, re; print(re.search(r'__version__ = \"([^\"]+)\"', pathlib.Path('src/compias/__init__.py').read_text()).group(1))")
+          echo "etiqueta=$ETIQUETA  version del paquete=$VERSION"
+          if [ "${ETIQUETA#v}" != "$VERSION" ]; then
+            echo "::error::La etiqueta '$ETIQUETA' no coincide con __version__ = '$VERSION'. Cambia __version__ o la etiqueta."
+            exit 1
+          fi
+      - name: Pruebas
+        run: |
+          pip install -e ".[test]"
+          pytest -q
+
+  construir:
+    needs: pruebas
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Construir y validar el paquete
+        run: |
+          pip install build twine
+          python -m build
+          twine check dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  publicar:
+    needs: construir
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/compias/
+    permissions:
+      id-token: write          # necesario para Trusted Publishing
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1

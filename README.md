@@ -40,20 +40,22 @@ No es una alternativa a C para productos comerciales: ver [Limitaciones](https:/
 - Solo soporta el **PIC18F4550** (encapsulado de 40 pines).
 - Las pruebas de [`pruebas_hardware/`](https://github.com/sauriopqno/compias/blob/main/pruebas_hardware/LEEME.md) (autoverificación de aritmética y control de flujo,
   entradas y salidas, y reloj con retardos) se ejecutaron en un **PIC18F4550 real** con resultado correcto.
-- Versión `0.1.0`: el lenguaje puede cambiar entre versiones.
+- Versión `0.x`: el lenguaje puede cambiar entre versiones.
 
 ## Instalación
 
-Necesitas Python 3.10 o superior (probado con 3.14).
+Necesitas Python 3.10 o superior (las pruebas corren en las versiones 3.10 a 3.14). Se instala desde
+[PyPI](https://pypi.org/project/compias/), de preferencia dentro de un entorno virtual:
 
 ```sh
-git clone https://github.com/sauriopqno/compias.git
-cd compias
 python -m venv .venv
 . .venv/bin/activate          # en Windows: .venv\Scripts\activate
-pip install .
+pip install compias
 compias --version
 ```
+
+Para trabajar sobre el código, clona el repositorio e instálalo en modo editable:
+ver [CONTRIBUTING.md](https://github.com/sauriopqno/compias/blob/main/CONTRIBUTING.md).
 
 ## Primer programa en 5 minutos
 
