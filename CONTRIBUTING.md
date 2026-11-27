@@ -67,8 +67,7 @@ Las versiones se publican en [PyPI](https://pypi.org/project/compias/) automáti
 4. El workflow comprueba que la etiqueta coincide con `__version__`, corre las pruebas, construye el paquete y lo sube.
    Si algo falla, no se publica nada. Una casilla de *pre-release* marcada también evita la publicación.
 
-Configuración única en PyPI (ya hecha si el proyecto lo tiene): *Manage → Publishing → Add a new publisher*, con
-propietario `sauriopqno`, repositorio `compias`, workflow `publicar.yml` y entorno `pypi`.
+
 
 ## Estilo
 
